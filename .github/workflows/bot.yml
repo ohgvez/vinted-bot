@@ -1,7 +1,7 @@
 name: vinted-bot
 on:
   schedule:
-    - cron: "*/30 * * * *"   # repo privato: 2000 minuti gratis al mese
+    - cron: "*/5 * * * *"   # repo pubblico: minuti gratis
   workflow_dispatch:
 permissions:
   contents: read
