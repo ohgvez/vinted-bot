@@ -24,6 +24,41 @@
         "giochi"
       ],
       "min_discount_pct": 15
+    },
+    {
+      "name": "iPad Pro",
+      "query": "ipad pro",
+      "price_from": 60,
+      "price_to": 200,
+      "include": [
+        "ipad",
+        "pro"
+      ],
+      "exclude": [
+        "cover",
+        "custodia",
+        "folio",
+        "case",
+        "coque",
+        "funda",
+        "hülle",
+        "etui",
+        "tastiera",
+        "keyboard",
+        "clavier",
+        "teclado",
+        "pencil",
+        "penna",
+        "stylet",
+        "pellicola",
+        "vetro",
+        "caricatore",
+        "chargeur",
+        "scatola",
+        "boite",
+        "supporto"
+      ],
+      "min_discount_pct": 15
     }
   ]
 }

@@ -142,7 +142,7 @@ def cmd_watch(a):
     v = Vinted(cfg.get("domain", "vinted.it"))
     db = sqlite3.connect(DB)
     db.execute("create table if not exists seen(id integer primary key)")
-    first_run = db.execute("select count(*) from seen").fetchone()[0] == 0
+    db.execute("create table if not exists known(name text primary key)")
     interval = cfg.get("interval_seconds", 120)
     print(f"Monitoro {len(cfg['searches'])} ricerche ogni {interval}s. Ctrl+C per fermare.")
     while True:
@@ -161,6 +161,7 @@ def cmd_watch(a):
                 continue
             med = statistics.median(price_of(i) for i in items)
             min_disc = s.get("min_discount_pct", 0)
+            first_run = not db.execute("select 1 from known where name=?", (s["name"],)).fetchone()
             for it in items:
                 if db.execute("select 1 from seen where id=?", (it["id"],)).fetchone():
                     continue
@@ -172,8 +173,8 @@ def cmd_watch(a):
                     msg = f"NUOVO [{s['name']}]\n{fmt(it, med)}"
                     print(msg, "\n")
                     telegram(cfg, msg)
+            db.execute("insert or ignore into known values(?)", (s["name"],))
             db.commit()
-        first_run = False
         if a.once:
             if errors == len(cfg["searches"]):
                 sys.exit("Tutte le ricerche sono fallite.")
