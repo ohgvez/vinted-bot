@@ -1,0 +1,29 @@
+{
+  "domain": "vinted.it",
+  "interval_seconds": 120,
+  "searches": [
+    {
+      "name": "PS5",
+      "query": "ps5",
+      "price_from": 150,
+      "price_to": 300,
+      "include": [
+        "ps5"
+      ],
+      "exclude": [
+        "ps4",
+        "controller",
+        "manette",
+        "comando",
+        "mando",
+        "dualsense",
+        "portal",
+        "volante",
+        "cuffie",
+        "gioco",
+        "giochi"
+      ],
+      "min_discount_pct": 15
+    }
+  ]
+}

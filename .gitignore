@@ -1,0 +1,4 @@
+config.json
+seen.db
+.venv/
+__pycache__/

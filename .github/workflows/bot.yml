@@ -1,0 +1,32 @@
+name: vinted-bot
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # repo privato: 2000 minuti gratis al mese
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vinted-bot
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        with:
+          path: seen.db
+          key: seen-${{ github.run_id }}
+          restore-keys: seen-
+      - run: pip install -q -r requirements.txt
+      - run: python -u vinted_bot.py watch --once
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - uses: actions/cache/save@v4
+        with:
+          path: seen.db
+          key: seen-${{ github.run_id }}
