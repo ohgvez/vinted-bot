@@ -1,6 +1,6 @@
 {
   "domain": "vinted.it",
-  "interval_seconds": 120,
+  "interval_seconds": 300,
   "searches": [
     {
       "name": "PS5",

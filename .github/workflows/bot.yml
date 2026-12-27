@@ -10,7 +10,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,11 +22,12 @@ jobs:
           key: seen-${{ github.run_id }}
           restore-keys: seen-
       - run: pip install -q -r requirements.txt
-      - run: python -u vinted_bot.py watch --once
+      - run: python -u vinted_bot.py watch --minutes 330   # un controllo ogni 5 minuti per 5 ore e mezza; poi parte il giro in coda
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - uses: actions/cache/save@v4
+        if: always()   # conserva gli annunci gia' visti anche se il giro si interrompe
         with:
           path: seen.db
           key: seen-${{ github.run_id }}

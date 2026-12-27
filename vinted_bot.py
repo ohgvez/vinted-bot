@@ -145,7 +145,9 @@ def cmd_watch(a):
     db.execute("create table if not exists known(name text primary key)")
     interval = cfg.get("interval_seconds", 120)
     print(f"Monitoro {len(cfg['searches'])} ricerche ogni {interval}s. Ctrl+C per fermare.")
+    deadline = time.monotonic() + a.minutes * 60 if a.minutes else None
     while True:
+        started = time.monotonic()
         errors = 0
         for s in cfg["searches"]:
             try:
@@ -179,7 +181,10 @@ def cmd_watch(a):
             if errors == len(cfg["searches"]):
                 sys.exit("Tutte le ricerche sono fallite.")
             return
-        time.sleep(interval)
+        next_at = max(started + interval, time.monotonic())
+        if deadline and next_at > deadline:
+            return
+        time.sleep(max(0, next_at - time.monotonic()))
 
 
 def main():
@@ -197,6 +202,7 @@ def main():
     s.set_defaults(f=cmd_search)
     w = sub.add_parser("watch")
     w.add_argument("--once", action="store_true", help="un solo controllo e poi esce (cloud)")
+    w.add_argument("--minutes", type=float, help="controlla a intervalli regolari e si ferma dopo N minuti (cloud)")
     w.set_defaults(f=cmd_watch)
     a = p.parse_args()
     try:
